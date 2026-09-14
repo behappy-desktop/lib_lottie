@@ -48,7 +48,7 @@ namespace {
 		: !path.isEmpty()
 		? ReadContent(json, path)
 		: Images::UnpackGzip(
-			ReadContent({}, u":/animations/"_q + name + u".tgs"_q));
+			ReadContent({}, u":/animations/"_q + name + u".ass"_q));
 }
 
 class LocalLottieCustomEmoji final
