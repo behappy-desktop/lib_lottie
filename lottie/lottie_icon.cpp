@@ -1,8 +1,8 @@
-// This file is part of Desktop App Toolkit,
+// This file is part of Ansible Desktop Toolkit, a fork of Desktop App Toolkit,
 // a set of libraries for developing nice desktop applications.
 //
 // For license and copyright information please follow this link:
-// https://github.com/desktop-app/legal/blob/master/LEGAL
+// https://github.com/ansible-desktop/app-desktop/blob/master/LEGAL
 //
 #include "lottie/lottie_icon.h"
 
@@ -48,7 +48,7 @@ namespace {
 		: !path.isEmpty()
 		? ReadContent(json, path)
 		: Images::UnpackGzip(
-			ReadContent({}, u":/animations/"_q + name + u".tgs"_q));
+			ReadContent({}, u":/animations/"_q + name + u".ass"_q));
 }
 
 class LocalLottieCustomEmoji final
