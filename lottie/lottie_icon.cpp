@@ -43,12 +43,16 @@ namespace {
 		const QString &name,
 		const QByteArray &json,
 		const QString &path) {
-	return !json.isEmpty()
-		? json
-		: !path.isEmpty()
-		? ReadContent(json, path)
-		: Images::UnpackGzip(
-			ReadContent({}, u":/animations/"_q + name + u".tgs"_q));
+	if (!json.isEmpty()) {
+		return json;
+	} else if (!path.isEmpty()) {
+		return ReadContent(json, path);
+	}
+	auto content = ReadContent({}, u":/animations/"_q + name + u".ass"_q);
+	if (content.isEmpty()) {
+		content = ReadContent({}, u":/animations/"_q + name + u".tgs"_q);
+	}
+	return Images::UnpackGzip(content);
 }
 
 class LocalLottieCustomEmoji final
